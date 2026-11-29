@@ -8,9 +8,7 @@ import type { Category } from "../Types/category";
 import BudgetProgress from "../Components/budget/BudgetProgress";
 
 export default function BudgetsPage() {
-
   const now = new Date();
-
   const currentMonth = `${now.getFullYear()}-${String(
     now.getMonth() + 1,
   ).padStart(2, "0")}`;
@@ -25,8 +23,6 @@ export default function BudgetsPage() {
   const [budgetAmount, setBudgetAmount] = useState("");
   const [categories, setCategories] = useState<Category[]>([]);
   const [editingBudgetId, setEditingBudgetId] = useState<number | null>(null);
-
-
   const monthlyBudgets = budgets.filter(
     (budget) => budget.month === selectedMonth,
   );
@@ -94,7 +90,6 @@ export default function BudgetsPage() {
 
     loadCategories();
   }, []);
-
 
   async function handleCreateBudget() {
     // Check that category and amount have been selected
@@ -314,8 +309,6 @@ export default function BudgetsPage() {
         </div>
       )}
 
-
-
       {/* Create / Edit Budget Modal */}
       {isModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
@@ -404,8 +397,6 @@ export default function BudgetsPage() {
           </div>
         </div>
       )}
-
-
 
     </section>
   );
