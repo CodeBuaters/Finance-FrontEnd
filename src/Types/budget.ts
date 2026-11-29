@@ -15,3 +15,10 @@ export interface BudgetRequest {
     amount: number;
     month: string;
 }
+
+export interface BudgetProgressItem {
+    id: number;
+    categoryName: string;
+    amount: number;
+    spent: number;
+}

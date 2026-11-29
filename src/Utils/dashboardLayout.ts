@@ -33,6 +33,12 @@ export const widgetDefinitions: WidgetDefinition[] = [
       { key: "limit", label: "Rows", options: [3, 6, 10], defaultValue: 6 },
     ],
   },
+  {
+    id: "budgetProgress",
+    title: "Budget Progress",
+    defaultSize: "full",
+    settings: [],
+  },
 ];
 
 const definitionsById = new Map(
