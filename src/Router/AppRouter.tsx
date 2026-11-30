@@ -28,13 +28,16 @@ const ProtectedRoute = () => {
 };
 
 function TransactionsRoute() {
-  const { data, isLoading, error } = useTransactions();
+  const { data, isLoading, error, saveTransaction, removeTransaction } =
+    useTransactions();
 
   return (
     <TransactionsPageProps
       transactions={data ?? []}
       isLoading={isLoading}
       error={error !== null}
+      onTransactionSaved={saveTransaction}
+      onTransactionDeleted={removeTransaction}
     />
   );
 }

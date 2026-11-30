@@ -26,3 +26,38 @@ export async function updateTransactionCategory(
 
   return response.data;
 }
+
+// Body for creating or editing a transaction. Leaving categoryId out lets the
+// backend pick the category from the merchant name.
+export interface TransactionRequest {
+  amount: number;
+  transactionDate: string;
+  merchant: string;
+  description?: string;
+  transactionType: Transaction["transactionType"];
+  categoryId?: number;
+}
+
+export async function createTransaction(
+  transaction: TransactionRequest,
+): Promise<Transaction> {
+  const response = await api.post<Transaction>("/api/transactions", transaction);
+
+  return response.data;
+}
+
+export async function updateTransaction(
+  transactionId: string,
+  transaction: TransactionRequest,
+): Promise<Transaction> {
+  const response = await api.put<Transaction>(
+    `/api/transactions/${transactionId}`,
+    transaction,
+  );
+
+  return response.data;
+}
+
+export async function deleteTransaction(transactionId: string): Promise<void> {
+  await api.delete(`/api/transactions/${transactionId}`);
+}

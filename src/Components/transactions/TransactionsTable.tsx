@@ -9,6 +9,8 @@ interface TransactionsTableProps {
   error?: boolean;
   sortDirection: SortDirection;
   onSortToggle: () => void;
+  onEdit?: (transaction: Transaction) => void;
+  onDelete?: (transaction: Transaction) => void;
 }
 
 const SKELETON_ROWS = 8;
@@ -47,8 +49,9 @@ export default function TransactionsTable({
   error = false,
   sortDirection,
   onSortToggle,
+  onEdit,
+  onDelete,
 }: TransactionsTableProps) {
-
   return (
     <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-[0_2px_8px_rgba(15,23,42,0.03)]">
       <div className="overflow-x-auto">
@@ -59,7 +62,10 @@ export default function TransactionsTable({
           <thead>
             <tr className="border-b border-slate-100 bg-slate-50/70 text-[10px] font-bold uppercase tracking-[0.12em] text-slate-400">
               <th className="px-4 py-3 font-semibold sm:px-5">
-                <button type="button" onClick={onSortToggle}>
+                <button
+                  type="button"
+                  onClick={onSortToggle}
+                >
                   Date {sortDirection === "desc" ? "↓" : "↑"}
                 </button>
               </th>
@@ -85,6 +91,8 @@ export default function TransactionsTable({
                 <TransactionRow
                   key={transaction.id}
                   transaction={transaction}
+                  onEdit={onEdit}
+                  onDelete={onDelete}
                 />
               ))}
             </tbody>
