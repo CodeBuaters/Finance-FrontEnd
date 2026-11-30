@@ -10,6 +10,9 @@ import MonthlySpendingChart from "./MonthlySpendingChart";
 import RecentTransactionsCard from "./RecentTransactionsCard";
 import WidgetSkeleton from "./WidgetSkeleton";
 import type { ReactNode } from "react";
+import type { BudgetProgressItem } from "../../Types/budget";
+import BudgetProgress from "../budget/BudgetProgress";
+import { Link } from "react-router-dom";
 
 type Loaded<T> = { data: T | null; error: unknown };
 
@@ -19,6 +22,7 @@ export type DashboardData = {
   monthlySpending: Loaded<MonthlySpending[]>;
   categorySpending: Loaded<CategorySpending[]>;
   transactions: Loaded<Transaction[]>;
+  budgetProgress: Loaded<BudgetProgressItem[]>;
 };
 
 // Error state in the widget's own card, so the layout doesn't jump
@@ -73,6 +77,36 @@ export default function DashboardWidget({
           transactions={transactions}
           limit={widget.settings.limit}
         />
+      ));
+    case "budgetProgress":
+      return render(data.budgetProgress, (budgets) => (
+        <DashboardCard title="Budget Progress">
+          <div className="space-y-5">
+            {budgets.length === 0 ? (
+              <p className="py-6 text-center text-sm text-gray-500">
+                No budgets for this month.
+              </p>
+            ) : (
+              budgets.map((budget) => (
+                <BudgetProgress
+                  key={budget.id}
+                  categoryName={budget.categoryName}
+                  spent={budget.spent}
+                  budgetAmount={budget.amount}
+                />
+              ))
+            )}
+
+            <div className="flex justify-end">
+              <Link
+                to="/budgets"
+                className="text-sm font-medium text-blue-600 hover:underline"
+              >
+                View all
+              </Link>
+            </div>
+          </div>
+        </DashboardCard>
       ));
   }
 }
