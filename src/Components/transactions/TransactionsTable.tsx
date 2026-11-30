@@ -1,7 +1,6 @@
 import type { Transaction } from "../../Types/transaction";
 import Skeleton from "../common/Skeleton";
 import TransactionRow from "./TransactionRow";
-import { useState } from "react";
 import type { SortDirection } from "../../Types/sort";
 
 interface TransactionsTableProps {
@@ -10,6 +9,8 @@ interface TransactionsTableProps {
   error?: boolean;
   sortDirection: SortDirection;
   onSortToggle: () => void;
+  onEdit?: (transaction: Transaction) => void;
+  onDelete?: (transaction: Transaction) => void;
 }
 
 const SKELETON_ROWS = 8;
@@ -46,9 +47,11 @@ export default function TransactionsTable({
   transactions,
   isLoading = false,
   error = false,
+  sortDirection,
+  onSortToggle,
+  onEdit,
+  onDelete,
 }: TransactionsTableProps) {
-  const [sortDirection, setSortDirection] = useState<SortDirection>("desc");
-
   return (
     <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-[0_2px_8px_rgba(15,23,42,0.03)]">
       <div className="overflow-x-auto">
@@ -61,9 +64,7 @@ export default function TransactionsTable({
               <th className="px-4 py-3 font-semibold sm:px-5">
                 <button
                   type="button"
-                  onClick={() =>
-                    setSortDirection((d) => (d === "desc" ? "asc" : "desc"))
-                  }
+                  onClick={onSortToggle}
                 >
                   Date {sortDirection === "desc" ? "↓" : "↑"}
                 </button>
@@ -90,6 +91,8 @@ export default function TransactionsTable({
                 <TransactionRow
                   key={transaction.id}
                   transaction={transaction}
+                  onEdit={onEdit}
+                  onDelete={onDelete}
                 />
               ))}
             </tbody>

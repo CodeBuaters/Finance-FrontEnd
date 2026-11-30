@@ -4,8 +4,12 @@ import TransactionCategoryBadge from "./TransactionCategoryBadge";
 
 export default function TransactionRow({
   transaction,
+  onEdit,
+  onDelete,
 }: {
   transaction: Transaction;
+  onEdit?: (transaction: Transaction) => void;
+  onDelete?: (transaction: Transaction) => void;
 }) {
   const amountTone =
     transaction.transactionType === "INCOME"
@@ -44,12 +48,22 @@ export default function TransactionRow({
         )}
       </td>
       <td className="px-4 py-[15px] sm:px-5">
-        <button className="text-slate-500 hover:text-slate-700">
+        <button
+          type="button"
+          aria-label={`Edit ${transaction.merchant}`}
+          onClick={() => onEdit?.(transaction)}
+          className="text-slate-500 hover:text-slate-700"
+        >
           <span className="text-base">✎</span>
         </button>
       </td>
       <td className="px-4 py-[15px] sm:px-5">
-        <button className="text-slate-500 hover:text-slate-700">
+        <button
+          type="button"
+          aria-label={`Delete ${transaction.merchant}`}
+          onClick={() => onDelete?.(transaction)}
+          className="text-slate-500 hover:text-red-600"
+        >
           <span className="text-base">🗑</span>
         </button>
       </td>
