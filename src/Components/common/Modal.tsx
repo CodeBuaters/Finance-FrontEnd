@@ -1,4 +1,5 @@
 import { useEffect, useId, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 
 interface ModalProps {
   title: string;
@@ -9,6 +10,8 @@ interface ModalProps {
 }
 
 // Centered dialog over a dimmed page. Closes on Escape or a click outside it.
+// Rendered into <body>: the page wrapper is animated with a transform, which
+// would otherwise trap the fixed overlay inside the page content.
 export default function Modal({
   title,
   onClose,
@@ -25,7 +28,7 @@ export default function Modal({
     return () => document.removeEventListener("keydown", handleKeyDown);
   }, [onClose]);
 
-  return (
+  return createPortal(
     <div
       className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/40 p-4"
       onMouseDown={(event) => {
@@ -44,6 +47,7 @@ export default function Modal({
         </h2>
         {children}
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
