@@ -58,6 +58,7 @@ describe("DashboardPage customization", () => {
             "monthlySpending",
             "expensesByCategory",
             "recentTransactions",
+            "budgetProgress",
         ]);
     });
 
@@ -73,6 +74,7 @@ describe("DashboardPage customization", () => {
             "monthlySpending",
             "expensesByCategory",
             "recentTransactions",
+            "budgetProgress",
         ]);
     });
 
@@ -94,9 +96,10 @@ describe("DashboardPage customization", () => {
             ["expensesByCategory", true],
             ["monthlySpending", true],
             ["recentTransactions", false],
+            ["budgetProgress", true],
         ]);
         expect(saved.widgets[2].settings).toEqual({ months: 12 });
-        expect(shownWidgets()).toEqual(["kpis", "expensesByCategory", "monthlySpending"]);
+        expect(shownWidgets()).toEqual(["kpis", "expensesByCategory", "monthlySpending", "budgetProgress"]);
     });
 
     it("can show a hidden widget again", async () => {

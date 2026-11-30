@@ -37,6 +37,7 @@ import {
   setWidgetVisible,
   shiftWidget,
 } from "../Utils/dashboardLayout";
+import { useBudgetProgress } from "../Hooks/useBudgetProgress";
 
 const secondaryButton =
   "rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50 disabled:opacity-50";
@@ -76,12 +77,17 @@ export default function DashboardPage() {
     scope,
   );
   const kpis = useDashboardKpis(isVisible("kpis"), monthlySpending, transactions, scope);
+  const budgetProgress = useBudgetProgress(isVisible("budgetProgress"));
   const categorySpending = useExpensesByCategory(isVisible("expensesByCategory"), scope);
   const data: DashboardData = {
     kpis: { data: kpis.kpis, error: kpis.error },
     monthlySpending,
     categorySpending,
     transactions,
+    budgetProgress: {
+      data: budgetProgress.data,
+      error: budgetProgress.error,
+    },
   };
 
   const sensors = useSensors(

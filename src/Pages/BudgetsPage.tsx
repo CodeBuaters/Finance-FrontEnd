@@ -5,12 +5,10 @@ import type { CategorySpending } from "../Types/dashboard";
 import { getCategoryColor } from "../Utils/categoryChart";
 import { getCategories } from "../Services/categoryService";
 import type { Category } from "../Types/category";
-
+import BudgetProgress from "../Components/budget/BudgetProgress";
 
 export default function BudgetsPage() {
-
   const now = new Date();
-
   const currentMonth = `${now.getFullYear()}-${String(
     now.getMonth() + 1,
   ).padStart(2, "0")}`;
@@ -25,8 +23,6 @@ export default function BudgetsPage() {
   const [budgetAmount, setBudgetAmount] = useState("");
   const [categories, setCategories] = useState<Category[]>([]);
   const [editingBudgetId, setEditingBudgetId] = useState<number | null>(null);
-
-
   const monthlyBudgets = budgets.filter(
     (budget) => budget.month === selectedMonth,
   );
@@ -94,7 +90,6 @@ export default function BudgetsPage() {
 
     loadCategories();
   }, []);
-
 
   async function handleCreateBudget() {
     // Check that category and amount have been selected
@@ -284,24 +279,11 @@ export default function BudgetsPage() {
                 </span>
               </div>
 
-              {/* Progress bar */}
-              <div className="mb-3 h-2.5 overflow-hidden rounded-full bg-slate-100">
-                <div
-                  className={`h-full rounded-full ${budget.overBudget ? "bg-red-500" : "bg-emerald-500"
-                    }`}
-                  style={{ width: `${budget.percentage}%` }}
-                />
-              </div>
-
-              {/* Remaining or over budget */}
-              <p
-                className={`text-xs font-medium ${budget.overBudget ? "text-red-500" : "text-emerald-600"
-                  }`}
-              >
-                {budget.overBudget
-                  ? `Over budget by ${Math.abs(budget.remaining).toFixed(2)} €`
-                  : `${budget.remaining.toFixed(2)} € remaining`}
-              </p>
+              {/* Budget progress */}
+              <BudgetProgress
+                spent={budget.spent}
+                budgetAmount={budget.amount}
+              />
 
               {/* Edit and delete button */}
               <div className="mt-4 flex gap-2">
@@ -326,8 +308,6 @@ export default function BudgetsPage() {
 
         </div>
       )}
-
-
 
       {/* Create / Edit Budget Modal */}
       {isModalOpen && (
@@ -417,8 +397,6 @@ export default function BudgetsPage() {
           </div>
         </div>
       )}
-
-
 
     </section>
   );

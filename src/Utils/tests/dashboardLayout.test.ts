@@ -32,6 +32,7 @@ describe("normalizeLayout", () => {
             "kpis",
             "monthlySpending",
             "expensesByCategory",
+            "budgetProgress",
         ]);
         expect(layout.widgets[0]).toEqual({
             id: "recentTransactions",
@@ -57,6 +58,7 @@ describe("normalizeLayout", () => {
             "kpis",
             "monthlySpending",
             "expensesByCategory",
+            "budgetProgress",
         ]);
         expect(layout.widgets[0].visible).toBe(false);
         expect(layout.widgets.slice(1).every((widget) => widget.visible)).toBe(true);
@@ -87,6 +89,7 @@ describe("moveWidget", () => {
             "kpis",
             "monthlySpending",
             "expensesByCategory",
+            "budgetProgress",
         ]);
     });
 });
@@ -104,6 +107,7 @@ describe("shiftWidget", () => {
             "kpis",
             "monthlySpending",
             "recentTransactions",
+            "budgetProgress",
         ]);
     });
 
@@ -111,6 +115,6 @@ describe("shiftWidget", () => {
         const layout = createDefaultLayout();
 
         expect(shiftWidget(layout, "kpis", -1)).toBe(layout);
-        expect(shiftWidget(layout, "recentTransactions", 1)).toBe(layout);
+        expect(shiftWidget(layout, "budgetProgress", 1)).toBe(layout);
     });
 });

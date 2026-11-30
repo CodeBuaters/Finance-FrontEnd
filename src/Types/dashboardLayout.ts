@@ -2,7 +2,8 @@ export type WidgetId =
   | "kpis"
   | "monthlySpending"
   | "expensesByCategory"
-  | "recentTransactions";
+  | "recentTransactions"
+  | "budgetProgress";
 
 export type WidgetSize = "half" | "full";
 
