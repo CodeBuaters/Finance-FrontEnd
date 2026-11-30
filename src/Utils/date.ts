@@ -39,3 +39,7 @@ export const formatMonthDay = (value: string) => {
   const date = parseTransactionDate(value);
   return `${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
 };
+
+// Local "YYYY-MM-DD" for date inputs, e.g. today in the user's own time zone
+export const toDateInputValue = (date: Date) =>
+  `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;

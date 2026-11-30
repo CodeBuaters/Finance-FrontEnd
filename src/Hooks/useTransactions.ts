@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useUserContext } from "../Context/userContextType";
 import { getFamilyTransactions } from "../Services/familyService";
 import { getTransactionsByUserId } from "../Services/transactionService";
@@ -29,5 +29,30 @@ export function useTransactions(enabled = true, scope: DashboardScope = "me") {
     };
   }, [enabled, user?.id, scope]);
 
-  return { data, isLoading: data === null && error === null, error };
+  // Updates the loaded list after a create, edit or delete, without refetching
+  const saveTransaction = useCallback((saved: Transaction) => {
+    setData((current) => {
+      if (current === null) return current;
+      const exists = current.some((item) => item.id === saved.id);
+      return exists
+        ? current.map((item) => (item.id === saved.id ? saved : item))
+        : [saved, ...current];
+    });
+  }, []);
+
+  const removeTransaction = useCallback((transactionId: string) => {
+    setData((current) =>
+      current === null
+        ? current
+        : current.filter((item) => item.id !== transactionId),
+    );
+  }, []);
+
+  return {
+    data,
+    isLoading: data === null && error === null,
+    error,
+    saveTransaction,
+    removeTransaction,
+  };
 }

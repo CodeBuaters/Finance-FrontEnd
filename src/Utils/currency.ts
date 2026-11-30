@@ -67,3 +67,13 @@ export const getSignedAmount = (
 // No decimals, for compact chart legends, e.g. "$1800"
 export const formatWholeCurrency = (amount: number) =>
   `${amount < 0 ? "-" : ""}${toMoney(amount, 0)}`;
+
+// Converts a saved dollar amount to the chosen currency for a form field,
+// e.g. 10 -> "8.60" in euros. The sign is dropped.
+export const toCurrencyInput = (amount: number) =>
+  (Math.abs(amount) * getCurrency().rate).toFixed(2);
+
+// The other way: an amount typed in the chosen currency back to dollars,
+// rounded to cents
+export const fromCurrencyInput = (amount: number) =>
+  Math.round((amount / getCurrency().rate) * 100) / 100;

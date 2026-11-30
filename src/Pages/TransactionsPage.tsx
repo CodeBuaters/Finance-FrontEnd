@@ -5,6 +5,8 @@ import Skeleton from "../Components/common/Skeleton";
 import TransactionTable from "../Components/transactions/TransactionsTable";
 import TransactionsPagination from "../Components/transactions/TransactionsPagination";
 import TransactionsToolbar from "../Components/transactions/TransactionsToolbar";
+import TransactionDialog from "../Components/transactions/TransactionDialog";
+import DeleteTransactionDialog from "../Components/transactions/DeleteTransactionDialog";
 import type { SortDirection } from "../Types/sort";
 
 type TransactionFilter = "ALL" | Transaction["transactionType"];
@@ -14,13 +16,28 @@ type TransactionsPageProps = {
   isLoading?: boolean;
   // True when the transactions could not be loaded
   error?: boolean;
+  // Called after a transaction was created or edited, with the saved version
+  onTransactionSaved?: (transaction: Transaction) => void;
+  // Called after a transaction was deleted
+  onTransactionDeleted?: (transactionId: string) => void;
 };
+
+// Which dialog is open: the create/edit form or the delete confirmation
+type OpenDialog =
+  | { kind: "create" }
+  | { kind: "edit"; transaction: Transaction }
+  | { kind: "delete"; transaction: Transaction }
+  | null;
 
 export default function TransactionsPage({
   transactions,
   isLoading = false,
   error = false,
+  onTransactionSaved,
+  onTransactionDeleted,
 }: TransactionsPageProps) {
+  const [openDialog, setOpenDialog] = useState<OpenDialog>(null);
+  const closeDialog = () => setOpenDialog(null);
   const [query, setQuery] = useState("");
   const [type, setType] = useState<TransactionFilter>("ALL");
   const [category, setCategory] = useState("All");
@@ -55,6 +72,7 @@ export default function TransactionsPage({
   const [sortDirection, setSortDirection] = useState<SortDirection>("desc");
 
   const sortedTransactions = useMemo(() => {
+    // Newest first is "desc"
     const direction = sortDirection === "asc" ? 1 : -1;
     return [...filteredTransactions].sort(
       (a, b) =>
@@ -73,16 +91,25 @@ export default function TransactionsPage({
             All transactions
           </h2>
         </div>
-        {isLoading ? (
-          <Skeleton className="h-3 w-28" />
-        ) : (
-          !error && (
-            <p className="animate-content-in text-xs text-slate-400 motion-reduce:animate-none">
-              {filteredTransactions.length} of {transactions.length}{" "}
-              transactions
-            </p>
-          )
-        )}
+        <div className="flex items-center gap-4">
+          {isLoading ? (
+            <Skeleton className="h-3 w-28" />
+          ) : (
+            !error && (
+              <p className="animate-content-in text-xs text-slate-400 motion-reduce:animate-none">
+                {filteredTransactions.length} of {transactions.length}{" "}
+                transactions
+              </p>
+            )
+          )}
+          <button
+            type="button"
+            onClick={() => setOpenDialog({ kind: "create" })}
+            className="rounded-lg bg-emerald-600 px-4 py-2 text-[12px] font-semibold text-white hover:bg-emerald-700"
+          >
+            + New transaction
+          </button>
+        </div>
       </div>
       <TransactionsToolbar
         query={query}
@@ -101,8 +128,34 @@ export default function TransactionsPage({
         onSortToggle={() =>
           setSortDirection((d) => (d === "desc" ? "asc" : "desc"))
         }
+        onEdit={(transaction) => setOpenDialog({ kind: "edit", transaction })}
+        onDelete={(transaction) =>
+          setOpenDialog({ kind: "delete", transaction })
+        }
       />
       <TransactionsPagination count={sortedTransactions.length} />
+      {(openDialog?.kind === "create" || openDialog?.kind === "edit") && (
+        <TransactionDialog
+          transaction={
+            openDialog.kind === "edit" ? openDialog.transaction : undefined
+          }
+          onClose={closeDialog}
+          onSaved={(transaction) => {
+            onTransactionSaved?.(transaction);
+            closeDialog();
+          }}
+        />
+      )}
+      {openDialog?.kind === "delete" && (
+        <DeleteTransactionDialog
+          transaction={openDialog.transaction}
+          onClose={closeDialog}
+          onDeleted={(transactionId) => {
+            onTransactionDeleted?.(transactionId);
+            closeDialog();
+          }}
+        />
+      )}
     </section>
   );
 }
