@@ -18,6 +18,9 @@ vi.mock("../../Context/userContextType", () => ({
     useUserContext: () => ({ user: { id: 1, firstName: "Matti" } }),
 }));
 
+// Not in a family, so the Me / Family switch is hidden
+vi.mock("../../Services/familyService", () => ({ getFamily: () => Promise.resolve(null) }));
+
 // The widgets themselves are tested separately; here only the layout matters
 const notLoaded = { data: null, error: null, isLoading: true };
 vi.mock("../../Hooks/useMonthlySpending", () => ({ useMonthlySpending: () => notLoaded }));
@@ -55,6 +58,7 @@ describe("DashboardPage customization", () => {
             "monthlySpending",
             "expensesByCategory",
             "recentTransactions",
+            "budgetProgress",
         ]);
     });
 
@@ -70,6 +74,7 @@ describe("DashboardPage customization", () => {
             "monthlySpending",
             "expensesByCategory",
             "recentTransactions",
+            "budgetProgress",
         ]);
     });
 
@@ -91,9 +96,10 @@ describe("DashboardPage customization", () => {
             ["expensesByCategory", true],
             ["monthlySpending", true],
             ["recentTransactions", false],
+            ["budgetProgress", true],
         ]);
         expect(saved.widgets[2].settings).toEqual({ months: 12 });
-        expect(shownWidgets()).toEqual(["kpis", "expensesByCategory", "monthlySpending"]);
+        expect(shownWidgets()).toEqual(["kpis", "expensesByCategory", "monthlySpending", "budgetProgress"]);
     });
 
     it("can show a hidden widget again", async () => {
